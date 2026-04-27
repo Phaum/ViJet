@@ -1,7 +1,7 @@
 {
   "name": "vijet",
   "productName": "ViJet",
-  "version": "1.0.0",
+  "version": "0.1.1",
   "description": "ViJet desktop web widget manager",
   "main": "src/main.js",
   "scripts": {
