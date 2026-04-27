@@ -1,0 +1,88 @@
+{
+  "name": "vijet",
+  "productName": "ViJet",
+  "version": "1.0.0",
+  "description": "ViJet desktop web widget manager",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start-electron.js",
+    "check": "node --check scripts/start-electron.js && node --check src/main.js && node --check src/config-store.js && node --check src/preload.js && node --check src/renderer/manager.js && node --check src/renderer/widget.js && node --check src/renderer/widget-settings.js",
+    "dist": "npm run check && electron-builder",
+    "dist:win": "npm run check && electron-builder --win",
+    "dist:win:exe": "npm run check && electron-builder --win nsis",
+    "dist:win:msi": "npm run check && electron-builder --win msi",
+    "release:win": "npm run check && electron-builder --win --publish always"
+  },
+  "keywords": [
+    "electron",
+    "widgets",
+    "desktop"
+  ],
+  "author": "Phaum",
+  "license": "MIT",
+  "build": {
+    "appId": "com.vijet.desktop",
+    "productName": "ViJet",
+    "copyright": "Copyright © 2026 Phaum",
+    "asar": true,
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Phaum",
+        "repo": "ViJet",
+        "releaseType": "release"
+      }
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ViJet"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ViJet"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.3"
+  },
+  "devDependencies": {
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "png-to-ico": "^3.0.1"
+  }
+}

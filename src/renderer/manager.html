@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViJet</title>
+    <link rel="stylesheet" href="./manager.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>ViJet</h1>
+          <p id="summary">Диспетчер веб-виджетов</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="settingsButton" title="Параметры">⚙</button>
+          <button class="primary-button" id="createButton">+ Новый виджет</button>
+        </div>
+      </header>
+
+      <section class="toolbar-row">
+        <label class="search-box">
+          <span>Поиск</span>
+          <input id="searchInput" type="search" placeholder="Название или URL" />
+        </label>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="widget-list" id="widgetList"></section>
+      <section class="empty-state" id="emptyState" hidden>
+        <h2>Пока нет виджетов</h2>
+        <p>Создайте первый виджет, укажите URL, размер и положение окна.</p>
+      </section>
+    </main>
+
+    <dialog id="widgetDialog">
+      <form method="dialog" id="widgetForm" class="dialog-card">
+        <header>
+          <h2 id="dialogTitle">Новый виджет</h2>
+          <button type="button" class="icon-button" id="cancelIcon" title="Закрыть">×</button>
+        </header>
+
+        <input type="hidden" id="widgetId" />
+
+        <section class="action-grid" id="widgetActionGrid" hidden>
+          <button id="openExternalAction" class="icon-button" type="button" title="Открыть в браузере">↗</button>
+          <button id="reloadAction" class="icon-button" type="button" title="Перезагрузить">⟳</button>
+          <button id="pickElementAction" class="icon-button" type="button" title="Выбрать элемент">⌖</button>
+          <button id="removeElementAction" class="icon-button danger" type="button" title="Удалить выбранный элемент">⌫</button>
+          <button id="autoScaleElementAction" class="icon-button" type="button" title="Автоскейлинг под элементы">⤢</button>
+          <button id="resetViewAction" class="icon-button" type="button" title="Сбросить вид">↺</button>
+          <button id="diagnoseClipboardAction" class="icon-button" type="button" title="Диагностика копирования">{}</button>
+        </section>
+
+        <label>
+          URL
+          <input id="urlInput" type="url" required placeholder="https://example.com" />
+        </label>
+
+        <label>
+          Название
+          <input id="nameInput" type="text" placeholder="Автоматически по домену" />
+        </label>
+
+        <div class="field-grid position-grid">
+          <label>
+            X
+            <input id="posXInput" type="number" value="100" />
+          </label>
+          <label>
+            Y
+            <input id="posYInput" type="number" value="100" />
+          </label>
+        </div>
+
+        <section class="control-stack">
+          <label class="range-row">
+            <span>Масштаб</span>
+            <input id="zoomInput" type="range" min="50" max="200" step="10" value="100" />
+            <output id="zoomOutput">100%</output>
+          </label>
+
+          <label class="range-row">
+            <span>Прозрачность</span>
+            <input id="opacityInput" type="range" min="0.2" max="1" step="0.05" value="1" />
+            <output id="opacityOutput">100%</output>
+          </label>
+
+          <label class="range-row">
+            <span>Фон</span>
+            <input id="backgroundColorInput" type="color" value="#ffffff" />
+          </label>
+
+          <label class="range-row">
+            <span>Прозрачность фона</span>
+            <input id="backgroundOpacityInput" type="range" min="0" max="1" step="0.05" value="1" />
+            <output id="backgroundOpacityOutput">100%</output>
+          </label>
+
+          <label class="selector-field">
+            CSS-селектор для добавления
+            <input id="elementSelectorInput" type="text" placeholder="main, .content, #widget" />
+          </label>
+          <button id="addElementSelectorButton" type="button" class="secondary-button">Добавить элемент</button>
+          <div class="selector-list" id="elementSelectorsList"></div>
+        </section>
+
+        <div class="check-row">
+          <label><input id="alwaysOnTopInput" type="checkbox" /> Всегда сверху</label>
+          <label><input id="alwaysOnBottomInput" type="checkbox" /> Всегда под</label>
+          <label><input id="saveScrollInput" type="checkbox" checked /> Сохранять прокрутку</label>
+          <label><input id="isolateElementInput" type="checkbox" /> Показывать только элемент</label>
+          <label><input id="visibleInput" type="checkbox" checked /> Показать после сохранения</label>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <footer>
+          <button type="button" class="secondary-button" id="cancelButton">Отмена</button>
+          <button type="submit" class="primary-button" id="submitButton">Создать</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog">
+      <div class="dialog-card settings-card">
+        <header>
+          <h2>Параметры</h2>
+          <button type="button" class="icon-button" id="closeSettingsButton" title="Закрыть">×</button>
+        </header>
+        <dl>
+          <div>
+            <dt>Хранилище</dt>
+            <dd id="configPath"></dd>
+          </div>
+          <div>
+            <dt>Автосохранение</dt>
+            <dd>Включено</dd>
+          </div>
+          <div>
+            <dt>Автозапуск</dt>
+            <dd>
+              <label class="settings-toggle">
+                <input id="autoLaunchInput" type="checkbox" />
+                <span class="settings-toggle-control" aria-hidden="true"></span>
+                <span>Запускать вместе с Windows</span>
+              </label>
+              <span class="settings-hint" id="autoLaunchStatus"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Формат</dt>
+            <dd>JSON</dd>
+          </div>
+        </dl>
+      </div>
+    </dialog>
+
+    <script src="./manager.js"></script>
+  </body>
+</html>

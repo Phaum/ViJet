@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Параметры виджета</title>
+    <link rel="stylesheet" href="./widget-settings.css" />
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header class="settings-header">
+        <div>
+          <h1 id="widgetTitle">Параметры</h1>
+          <p id="widgetUrl"></p>
+        </div>
+        <button id="closeSettingsButton" class="icon-button" title="Закрыть">×</button>
+      </header>
+
+      <section class="action-grid">
+        <button id="openExternalButton" class="icon-button" title="Открыть в браузере">↗</button>
+        <button id="reloadButton" class="icon-button" title="Перезагрузить">⟳</button>
+        <button id="pickElementButton" class="icon-button" title="Выбрать элемент">⌖</button>
+        <button id="removeElementButton" class="icon-button danger" title="Удалить выбранный элемент">⌫</button>
+        <button id="autoScaleElementButton" class="icon-button" title="Автоскейлинг под элементы">⤢</button>
+        <button id="zoomOutButton" class="icon-button" title="Уменьшить масштаб">−</button>
+        <span id="zoomLabel" class="zoom-label">100%</span>
+        <button id="zoomInButton" class="icon-button" title="Увеличить масштаб">+</button>
+        <button id="minimizeButton" class="icon-button" title="Свернуть">_</button>
+        <button id="hideWidgetButton" class="icon-button danger" title="Закрыть виджет">×</button>
+      </section>
+
+      <section class="control-stack">
+        <label class="field-row">
+          URL
+          <input id="urlInput" type="url" required placeholder="https://example.com" />
+        </label>
+
+        <label class="field-row">
+          Название
+          <input id="nameInput" type="text" placeholder="Автоматически по домену" />
+        </label>
+
+        <div class="field-grid">
+          <label class="field-row">
+            X
+            <input id="posXInput" type="number" />
+          </label>
+          <label class="field-row">
+            Y
+            <input id="posYInput" type="number" />
+          </label>
+        </div>
+      </section>
+
+      <section class="control-stack">
+        <label class="range-row">
+          <span>Масштаб</span>
+          <input id="zoomRange" type="range" min="50" max="200" step="10" />
+          <output id="zoomOutput"></output>
+        </label>
+
+        <label class="switch-row">
+          <input id="saveScrollToggle" type="checkbox" />
+          Сохранять прокрутку
+        </label>
+
+        <label class="switch-row">
+          <input id="alwaysOnTopToggle" type="checkbox" />
+          Всегда сверху
+        </label>
+
+        <label class="switch-row">
+          <input id="alwaysOnBottomToggle" type="checkbox" />
+          Всегда под
+        </label>
+
+        <label class="switch-row">
+          <input id="isolateElementToggle" type="checkbox" />
+          Только выбранный элемент
+        </label>
+
+        <label class="field-row">
+          CSS-селектор для добавления
+          <input id="elementSelectorInput" type="text" placeholder="main, .content, #widget" />
+        </label>
+        <button id="addElementSelectorButton" class="secondary-button">Добавить элемент</button>
+        <div class="selector-list" id="elementSelectorsList"></div>
+
+        <label class="range-row">
+          <span>Прозрачность</span>
+          <input id="opacityRange" type="range" min="0.2" max="1" step="0.05" />
+        </label>
+
+        <label class="range-row">
+          <span>Фон</span>
+          <input id="backgroundColorInput" type="color" />
+        </label>
+
+        <label class="range-row">
+          <span>Прозрачность фона</span>
+          <input id="backgroundOpacityRange" type="range" min="0" max="1" step="0.05" />
+        </label>
+
+        <p class="panel-status" id="statusLine"></p>
+        <button id="resetViewButton" class="secondary-button">Сбросить вид</button>
+      </section>
+
+      <dl class="widget-info">
+        <div><dt>URL</dt><dd id="infoUrl"></dd></div>
+        <div><dt>Размер</dt><dd id="infoSize"></dd></div>
+      </dl>
+    </main>
+
+    <script src="./widget-settings.js"></script>
+  </body>
+</html>

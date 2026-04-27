@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViJet Widget</title>
+    <link rel="stylesheet" href="./widget.css" />
+  </head>
+  <body>
+    <div class="desktop-drag-zone desktop-drag-zone-top" title="Перетащить виджет"></div>
+    <div class="desktop-drag-zone desktop-drag-zone-left" title="Перетащить виджет"></div>
+    <button type="button" class="widget-name-badge" id="widgetNameBadge"></button>
+
+    <main class="webview-wrap">
+      <webview id="siteView" allowpopups></webview>
+      <div class="load-error" id="loadError" hidden></div>
+    </main>
+
+    <script src="./widget.js"></script>
+  </body>
+</html>
